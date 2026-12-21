@@ -265,18 +265,20 @@ visible, même par cette adresse.</p></div>
       </tr>
       <tr>
         <td>Google (Firebase)</td>
-        <td>Conversations (Firestore) ; photos, messages vocaux, selfies et copies jointes aux signalements (Cloud
-        Storage) ; sessions de l'application, avec l'identifiant de ton compte (Authentication) ; notifications, avec
-        l'identifiant de ton téléphone et le texte de la notification (Cloud Messaging)</td>
-        <td>Union européenne pour les conversations et les fichiers <mark class="todo">[à valider : région
-        choisie]</mark> ; États-Unis possibles pour les sessions et les notifications</td>
+        <td>Conversations (Firestore) ; sessions de l'application, avec l'identifiant de ton compte (Authentication) ;
+        notifications, avec l'identifiant de ton téléphone et le texte de la notification (Cloud Messaging)</td>
+        <td>Union européenne (Allemagne) pour les conversations ; États-Unis possibles pour les sessions et les
+        notifications</td>
       </tr>
       <tr>
         <td>Cloudflare, Inc.</td>
-        <td>Gestion du nom de domaine linga.chat (DNS) : aucune donnée de l'application ne transite par Cloudflare
+        <td>Stockage des photos, des messages vocaux, des selfies et des copies jointes aux signalements (R2) ;
+        téléchargement des photos et des messages vocaux par l'application, à travers son réseau, qui voit alors
+        l'adresse IP de ton téléphone ; gestion du nom de domaine linga.chat (DNS)
         <mark class="todo">[à valider : l'enregistrement de l'API reste en « DNS only », comme le prévoit la configuration de
         déploiement ; sinon, décrire le transit du trafic et l'ajouter aux mentions légales]</mark></td>
-        <td>États-Unis</td>
+        <td>Union européenne pour les fichiers stockés ; réseau mondial pour leur téléchargement ; États-Unis pour
+        le reste</td>
       </tr>
       <tr>
         <td>GitHub, Inc. (GitHub Pages)</td>
@@ -314,7 +316,9 @@ devoir communiquer des données aux autorités, sur demande légale.</p>
 
 <h2 id="transferts">7. Transferts hors de l'Union européenne</h2>
 <p>Google et GitHub peuvent traiter des données aux États-Unis, et Cloudflare aussi si le trafic de ce site passe
-par son réseau (section 13). Ces transferts sont encadrés
+par son réseau (section 13). Les fichiers de l'application restent stockés dans l'Union européenne, mais les photos
+et les messages vocaux sont téléchargés à travers le réseau mondial de Cloudflare, depuis le point le plus proche du
+téléphone. Ces transferts sont encadrés
 <mark class="todo">[à valider : cadre de protection des données UE–États-Unis, ou clauses contractuelles types de la
 Commission européenne]</mark>.</p>
 <p><mark class="todo">[à compléter : pour GesFlow, le service d'e-mail et l'équipe de Linga, selon leur
