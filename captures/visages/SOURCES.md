@@ -1,8 +1,9 @@
 # Visages des captures de l'app
 
 Les profils de démonstration de l'app n'ont pas de photo : l'app montre leur initiale. Pour les captures du site,
-`captures.py` sert ces photos au test d'intégration de l'app, qui les affiche à la place des initiales. Elles ne
-sont jamais publiées telles quelles : on ne les voit que dans les captures (`assets/img/app/`).
+`captures.py` sert ces photos au test d'intégration de l'app, qui les affiche à la place des initiales. Le site ne
+les publie pas telles quelles : on ne les voit que dans les captures (`assets/img/app/`). Awa, Maya et Inès sont aussi
+dans l'app, sur l'écran d'accueil (dépôt de l'app, `assets/images/accueil/`).
 
 | Fichier | Personne de la démonstration | Où on la voit |
 |---|---|---|

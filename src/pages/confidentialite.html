@@ -5,7 +5,7 @@ layout: legal
 eyebrow: Informations légales
 title_html: Politique de <span class="muted">confidentialité</span>
 lead: Les données que nous traitons quand tu utilises Linga, pourquoi, combien de temps nous les gardons, et comment exercer tes droits.
-updated: 22 décembre 2026
+updated: 23 décembre 2026
 draft: true
 -->
 <h2 id="en-bref">En bref</h2>
@@ -42,12 +42,19 @@ demande aussi une adresse e-mail. D'autres informations sont facultatives, comme
 langues que tu parles, tes enfants ou tes habitudes. Sans ta position, ni un lieu que tu choisis toi-même, Découvrir ne peut pas te proposer de profils.</p>
 
 <h3>Ton compte et ta connexion</h3>
+<p>Tant que ton inscription n'est pas finie, tes réponses, tes photos et ton selfie restent sur ton téléphone : nous ne
+les recevons qu'à la dernière étape. Si tu t'arrêtes en route, l'application les y garde 30 jours au plus, pour reprendre
+là où tu en étais.</p>
 <ul>
   <li>Ton adresse e-mail et ton mot de passe, si tu te connectes par e-mail. Le mot de passe n'est jamais enregistré
   tel quel : nous n'en gardons qu'une empreinte (BCrypt), impossible à relire.</li>
   <li>Ton numéro de téléphone, si tu te connectes par SMS (numéros du Congo-Brazzaville, +242).</li>
   <li>L'identifiant de ton compte Google et l'adresse e-mail que Google a vérifiée, si tu te connectes avec
   Google.</li>
+  <li>L'identifiant de ton compte Apple et l'adresse e-mail qu'Apple nous transmet, si tu te connectes avec Apple. Tu
+  peux choisir « Masquer mon adresse e-mail » : Apple nous donne alors une adresse relais, et nous ne connaissons pas la
+  tienne. Ton prénom, si tu le partages, est seulement proposé pour ton profil. Nous gardons aussi un jeton donné par
+  Apple, qui sert uniquement à couper le lien avec ton compte Apple si tu supprimes ton compte Linga.</li>
   <li>L'adresse e-mail de ton compte : celle de ta connexion ou, si tu te connectes par SMS, celle que tu donnes à
   l'inscription. C'est là que nous envoyons la copie de tes données et, si tu l'acceptes, les nouveautés de
   Linga.</li>
@@ -119,7 +126,7 @@ langues que tu parles, tes enfants ou tes habitudes. Sans ta position, ni un lie
   <li>Les échecs de connexion par mot de passe (adresse e-mail, nombre d'échecs, date), pour bloquer les tentatives
   répétées.</li>
   <li>Si ton compte est supprimé alors qu'il était suspendu, ou si l'équipe l'a supprimé pour t'exclure : une empreinte
-  de ton adresse e-mail vérifiée, de ton numéro et de l'identifiant de ton compte Google, pour t'empêcher d'ouvrir un
+  de ton adresse e-mail vérifiée, de ton numéro et de l'identifiant de ton compte Google ou Apple, pour t'empêcher d'ouvrir un
   autre compte avec. Nous ne gardons ni l'adresse, ni le numéro : l'empreinte permet seulement de les reconnaître s'ils
   servent de nouveau.</li>
 </ul>
@@ -237,15 +244,14 @@ toi.</p>
   <li>Tu peux masquer la distance : <span class="path">Réglages › Confidentialité › Afficher ma distance</span>.</li>
   <li>Ils ne voient jamais ta position exacte, ta date de naissance, ton adresse e-mail, ton numéro de téléphone, ni
   les genres que tu recherches.</li>
-  <li>Aucun statut « en ligne » n'est montré aux autres aujourd'hui, même si le réglage « Montrer quand je suis en
-  ligne » est activé.</li>
+  <li>Aucun statut « en ligne » n'est montré aux autres.</li>
 </ul>
 <p>Quand tu likes quelqu'un, ton profil apparaît dans ses likes reçus : tout de suite si cette personne a Linga+ ;
 sinon, seulement s'il devient son « like du jour », le seul like dévoilé chaque jour. La notification qu'elle reçoit,
 « Quelqu'un t'a liké », ne dit rien de toi.</p>
 <p>Après un match, la conversation n'est visible que par vous deux dans l'application, tant que le match dure. Si tu actives
 <span class="path">Réglages › Confidentialité › Confirmations de lecture</span> (désactivé au départ), l'autre
-personne voit quand tu as lu ses messages.</p>
+personne voit quand tu as lu ses messages. Toi, tu vois « Vu » sous les tiens si elle les a activées aussi.</p>
 <p>En pause (<span class="path">Réglages › Mettre mon profil en pause</span>), tu disparais de Découvrir et des likes
 des autres, et les likes que tu envoies restent invisibles jusqu'à ton retour. Tes matchs voient toujours ton profil
 et peuvent t'écrire. Après 30 jours sans activité, ton profil n'est plus proposé dans Découvrir.</p>
@@ -311,6 +317,11 @@ visible, même par cette adresse.</p></div>
         <td>Selon la politique de Google</td>
       </tr>
       <tr>
+        <td>Apple</td>
+        <td>Connexion avec Apple, si tu la choisis (sur iPhone)</td>
+        <td>Selon la politique d'Apple</td>
+      </tr>
+      <tr>
         <td>Google (Google Maps)</td>
         <td>Carte des filtres de Découvrir : le lieu affiché, centré sur ta position ou sur le lieu que tu as choisi, et
         l'adresse IP de ton téléphone</td>
@@ -332,7 +343,7 @@ visible, même par cette adresse.</p></div>
   </table>
 </div>
 <p>Ces prestataires n'agissent que sur nos instructions, sauf Apple et Google pour leurs boutiques, la connexion
-avec Google, la carte et la recherche d'adresse : ils en répondent eux-mêmes. Nous pouvons aussi
+avec Google ou Apple, la carte et la recherche d'adresse : ils en répondent eux-mêmes. Nous pouvons aussi
 devoir communiquer des données aux autorités, sur demande légale.</p>
 
 <h2 id="transferts">7. Transferts hors de l'Union européenne</h2>
@@ -392,7 +403,7 @@ Congo-Brazzaville]</mark>.</p>
         <td>Gardé, même après la suppression des comptes concernés, mais sans plus aucun lien avec eux</td>
       </tr>
       <tr>
-        <td>L'empreinte des identifiants d'un compte exclu (adresse e-mail, numéro, compte Google)</td>
+        <td>L'empreinte des identifiants d'un compte exclu (adresse e-mail, numéro, compte Google ou Apple)</td>
         <td>2 ans après la suppression du compte, ou jusqu'à ce que l'équipe accepte ton retour</td>
       </tr>
       <tr>
