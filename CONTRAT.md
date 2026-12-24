@@ -34,6 +34,9 @@ donne `_site/aide/connexion/index.html`. `index.html` donne `_site/index.html`, 
 | `/aide/signaler-bloquer/` | `aide/signaler-bloquer.html` | `help` |
 | `/aide/abonnement/` | `aide/abonnement.html` | `help` |
 | `/contact/` | `contact.html` | `page` |
+| `/plus/` | `plus/index.html` | `page` |
+| `/plus/conditions/` | `plus/conditions.html` | `legal` |
+| `/invitation/` | `invitation.html` | `page` |
 | `/cgu/` | `cgu.html` | `legal` |
 | `/cgv/` | `cgv.html` | `legal` |
 | `/confidentialite/` | `confidentialite.html` | `legal` |
@@ -59,6 +62,8 @@ draft: true
 cta_label: Nos conseils de sécurité
 cta_href: /securite/
 redirect: /cgu/
+script: plus.js
+api: true
 -->
 <h2 id="objet">Article 1 – Objet</h2>
 <p>…</p>
@@ -75,6 +80,8 @@ redirect: /cgu/
   `noindex` pour les moteurs de recherche. Seules valeurs admises : `true` ou `false` (sinon, erreur).
 - `cta_label`, `cta_href` : un bouton sous le titre (layout `page`).
 - `redirect` : seulement pour `layout: redirect`, le chemin du site vers lequel renvoyer (commence par `/`).
+- `script` : un script de plus pour cette page, dans `assets/js/`.
+- `api: true` : la page peut appeler `https://api.linga.chat` (`connect-src` dans sa CSP). Seulement `/plus/`.
 
 ## Les liens
 
@@ -209,6 +216,19 @@ pastille à point rouge au-dessus de chaque titre. Il repose sur trois choses pr
 - Les animations en boucle (notifications, conversations) s'arrêtent hors de l'écran.
 - Seuls `transform`, `opacity`, `clip-path` et le tracé des SVG s'animent ; rien ne change la mise en page.
 - D'une page à l'autre, un fondu (`@view-transition`), là où le navigateur le sait.
+
+## Payer Linga+ par Mobile Money
+
+`/plus/` (`assets/js/plus.js`) : formule et adresse e-mail, code reçu par e-mail, numéro, attente. Les formules et les
+prix viennent de l'API, réglés dans le back-office (page Tarifs) : jamais de prix écrit dans une page. Sans prix ou sans
+clés de paiement sur le serveur, la page dit que ce n'est pas encore ouvert.
+
+**L'app ne mène jamais à `/plus/`**, et les pages qu'elle ouvre (`/aide/…`, `/cgv/`, `/conditions/`,
+`/confidentialite/`) n'y mènent pas non plus, ni par l'en-tête ni par le pied de page : l'App Store et Google Play
+interdisent d'y proposer un autre paiement que le leur. Les conditions de vente par Mobile Money ont donc leur page.
+
+`/invitation/#CODE` (`assets/js/invitation.js`) : le lien que l'app partage. Le code est après le « # » : il n'est
+envoyé à aucun serveur.
 
 ## Icônes
 

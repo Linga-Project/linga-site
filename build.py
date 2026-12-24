@@ -43,7 +43,7 @@ LAYOUTS = {"landing", "page", "legal", "help", "redirect"}
 REQUIRED = ("title", "description", "layout")
 KNOWN_KEYS = {
     "title", "description", "layout", "eyebrow", "title_html", "lead", "updated", "draft",
-    "cta_label", "cta_href", "redirect",
+    "cta_label", "cta_href", "redirect", "script", "api",
 }
 DRAFT_TEXT = "Projet à faire valider par un juriste avant publication."
 
@@ -59,6 +59,7 @@ CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
     "font-src 'self'; base-uri 'none'; form-action 'none'"
 )
+API_URL = "https://api.linga.chat"  # seules les pages « api: true » peuvent l'appeler
 
 
 class BuildError(Exception):
@@ -151,6 +152,10 @@ def parse_page(path: Path) -> Page:
         raise BuildError(f"{name} : redirect « {meta['redirect']} » : un chemin du site est attendu (/cgu/), pas une adresse externe")
     if "draft" in meta and meta["draft"].lower() not in ("true", "false"):
         raise BuildError(f"{name} : draft « {meta['draft']} » : écrire draft: true ou draft: false")
+    if meta.get("script") and not re.fullmatch(r"[a-z0-9-]+\.js", meta["script"]):
+        raise BuildError(f"{name} : script « {meta['script']} » : le nom d'un fichier de assets/js/ est attendu (plus.js)")
+    if "api" in meta and meta["api"] != "true":
+        raise BuildError(f"{name} : api « {meta['api']} » : écrire api: true, ou retirer la ligne")
     if len(meta["description"]) > 160:
         warn(f"{name} : description de {len(meta['description'])} caractères (160 au plus conseillé)")
     return Page(path, meta, text[end + 3:].lstrip("\n"))
@@ -420,7 +425,8 @@ def head_meta(page: Page) -> dict:
         "og_image": og_image,
         "robots": robots,
         "body_class": f"layout-{page.layout}",
-        "csp": CSP,
+        "csp": CSP + (f"; connect-src {API_URL}" if m.get("api") else ""),
+        "script": f'<script src="/assets/js/{m["script"]}" defer></script>' if m.get("script") else "",
         "year": str(datetime.date.today().year),
         "main": render_main(page),
     }

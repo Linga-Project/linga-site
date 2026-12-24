@@ -1,0 +1,121 @@
+<!--
+title: Payer Linga+ par Mobile Money
+description: Prends Linga+ avec MTN Mobile Money ou Airtel Money, au Congo-Brazzaville : un paiement en une fois, sans renouvellement automatique.
+layout: page
+title_html: Linga+ <span class="muted">par Mobile Money</span>
+lead: Vois tout de suite qui t'a liké, et reviens sur un profil passé trop vite. Tu paies une fois, rien ne se renouvelle tout seul.
+script: plus.js
+api: true
+-->
+<section class="section section--tight theme-papier">
+  <div class="container">
+    <div class="pay" id="payer">
+      <noscript><p class="callout callout--accent">Cette page a besoin de JavaScript pour préparer ton paiement. Active-le dans ton navigateur, puis recharge la page.</p></noscript>
+
+      <div class="pay__step" data-step="loading" hidden>
+        <p role="status">Chargement des formules…</p>
+      </div>
+
+      <div class="pay__step" data-step="closed" hidden>
+        <h2 tabindex="-1">Pas encore ouvert</h2>
+        <p>Le paiement de Linga+ par Mobile Money n'est pas encore ouvert. Rien ne peut être payé pour l'instant.</p>
+      </div>
+
+      <div class="pay__step" data-step="offline" hidden>
+        <h2 tabindex="-1">Linga ne répond pas</h2>
+        <p>Vérifie ta connexion, puis réessaie.</p>
+        <button class="button" type="button" data-retry>Réessayer</button>
+      </div>
+
+      <form class="pay__step" data-step="offer" novalidate hidden>
+        <h2 tabindex="-1">Choisis ta formule</h2>
+        <fieldset class="pay__formulas">
+          <legend class="visually-hidden">Formule</legend>
+          <div data-formulas></div>
+        </fieldset>
+        <label class="field">
+          <span>L'adresse e-mail de ton compte Linga</span>
+          <input type="email" name="email" autocomplete="email" inputmode="email" required>
+          <small>On y envoie un code, pour ajouter Linga+ au bon compte.</small>
+        </label>
+        <p class="pay__error" role="alert" hidden></p>
+        <button class="button" type="submit">Recevoir un code</button>
+      </form>
+
+      <form class="pay__step" data-step="code" novalidate hidden>
+        <h2 tabindex="-1">Entre le code reçu</h2>
+        <p>Si un compte Linga utilise l'adresse <strong data-email></strong>, un code à 6 chiffres vient d'y arriver. Regarde aussi dans tes courriers indésirables.</p>
+        <label class="field">
+          <span>Code à 6 chiffres</span>
+          <input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="12" required>
+        </label>
+        <p class="pay__error" role="alert" hidden></p>
+        <button class="button" type="submit">Continuer</button>
+        <button class="pay__link" type="button" data-back>Changer d'adresse ou renvoyer un code</button>
+      </form>
+
+      <form class="pay__step" data-step="pay" novalidate hidden>
+        <h2 tabindex="-1">Paie avec ton téléphone</h2>
+        <dl class="pay__summary">
+          <div><dt>Compte</dt><dd data-email></dd></div>
+          <div><dt>Formule</dt><dd data-formula></dd></div>
+          <div data-until hidden><dt>Linga+ actuel</dt><dd></dd></div>
+        </dl>
+        <label class="field">
+          <span>Ton numéro MTN ou Airtel</span>
+          <input type="tel" name="phone" autocomplete="tel" placeholder="06 612 34 56" required>
+          <small data-operator>Un numéro du Congo-Brazzaville, qui commence par 04, 05 ou 06.</small>
+        </label>
+        <p class="pay__error" role="alert" hidden></p>
+        <button class="button" type="submit" data-pay>Payer</button>
+        <p class="pay__small">En payant, tu acceptes les <a href="/plus/conditions/">conditions de vente par Mobile Money</a>, et tu demandes l'activation de Linga+ tout de suite.</p>
+        <button class="pay__link" type="button" data-back>Changer de formule ou de compte</button>
+      </form>
+
+      <div class="pay__step" data-step="waiting" hidden>
+        <h2 tabindex="-1">Regarde ton téléphone</h2>
+        <p>Une demande de paiement de <strong data-amount></strong> y arrive. Valide-la avec ton code secret Mobile Money.</p>
+        <p>Ne donne ce code à personne, et ne le tape jamais sur ce site.</p>
+        <p class="pay__waiting" role="status" data-waiting>En attente de ta validation…</p>
+      </div>
+
+      <div class="pay__step" data-step="late" hidden>
+        <h2 tabindex="-1">Toujours pas de réponse</h2>
+        <p>Ton opérateur n'a pas encore confirmé. Si tu as validé, ne paie pas une deuxième fois : Linga+ s'activera tout seul dès que la réponse arrive.</p>
+        <button class="button" type="button" data-again>Vérifier maintenant</button>
+      </div>
+
+      <div class="pay__step" data-step="paid" hidden>
+        <h2 tabindex="-1">Linga+ est activé</h2>
+        <p>Merci, ton paiement de <strong data-amount></strong> est bien arrivé. <span data-until hidden>Tu as Linga+ <span></span>.</span></p>
+        <p>Rouvre l'app : l'onglet Likes te montre tout de suite qui t'a liké.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight theme-blanc">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="display">Avant de payer</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Est-ce que ça se renouvelle tout seul ?</summary>
+        <div class="faq__answer"><p>Non. Tu paies une fois, pour la durée choisie. À la fin, Linga+ s'arrête et rien n'est débité.</p></div>
+      </details>
+      <details>
+        <summary>J'ai déjà Linga+. Je perds des jours ?</summary>
+        <div class="faq__answer"><p>Non. La nouvelle durée commence à la fin de celle en cours.</p></div>
+      </details>
+      <details>
+        <summary>Je ne reçois pas de code.</summary>
+        <div class="faq__answer"><p>Le code part seulement à l'adresse vérifiée d'un compte Linga. Si tu te connectes par SMS, ou si rien n'arrive, écris-nous à <a href="mailto:aide@linga.chat?subject=Linga%2B%20par%20Mobile%20Money">aide@linga.chat</a>.</p></div>
+      </details>
+      <details>
+        <summary>J'ai été débité, mais Linga+ n'est pas activé.</summary>
+        <div class="faq__answer"><p>La confirmation peut prendre quelques minutes. Au-delà d'une heure, écris-nous à <a href="mailto:aide@linga.chat?subject=Paiement%20Mobile%20Money">aide@linga.chat</a> avec le numéro débité, l'heure et le montant.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
