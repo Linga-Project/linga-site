@@ -225,7 +225,8 @@ clés de paiement sur le serveur, la page dit que ce n'est pas encore ouvert.
 
 **L'app ne mène jamais à `/plus/`**, et les pages qu'elle ouvre (`/aide/…`, `/cgv/`, `/conditions/`,
 `/confidentialite/`) n'y mènent pas non plus, ni par l'en-tête ni par le pied de page : l'App Store et Google Play
-interdisent d'y proposer un autre paiement que le leur. Les conditions de vente par Mobile Money ont donc leur page.
+interdisent d'y proposer un autre paiement que le leur. Sur Android seulement, l'écran Linga+ écrit l'adresse
+« linga.chat/plus » et les prix, sans lien : Google l'accepte d'une app où rien ne s'achète. Garder cette adresse. Les conditions de vente par Mobile Money ont donc leur page.
 
 `/invitation/#CODE` (`assets/js/invitation.js`) : le lien que l'app partage. Le code est après le « # » : il n'est
 envoyé à aucun serveur.
